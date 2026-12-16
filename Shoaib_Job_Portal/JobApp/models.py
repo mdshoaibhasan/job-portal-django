@@ -28,7 +28,7 @@ class RecruiterProfileModel(models.Model):
     image = models.ImageField(upload_to="media/profile", max_length=None,null=True)
 
     def __str__(self):
-        return self.name
+        return self.name or self.user.username
     
 
     
@@ -42,7 +42,7 @@ class JobSeekerProfileModel(models.Model):
     resume = models.FileField(upload_to="media/resume", max_length=None,null=True)
 
     def __str__(self):
-        return self.name 
+        return self.name or self.user.username
     
 
 class JobPostModel(models.Model):

@@ -1,4 +1,4 @@
-from django.shortcuts import redirect,render
+from django.shortcuts import redirect,render,get_object_or_404
 from .models import *
 from .forms import *
 from django.contrib import messages
@@ -146,7 +146,7 @@ def skillPage(request):
 
 @login_required
 def applyJobPage(request,id):
-    job = JobPostModel.objects.get(id=id)
+    job = get_object_or_404(JobPostModel, id=id)
     try:
         applicant = JobSeekerProfileModel.objects.get(user=request.user)
     except JobSeekerProfileModel.DoesNotExist:
@@ -198,7 +198,7 @@ def myApplicantions(request):
 @login_required
 def shortListPage(request,id):
 
-    apply_id = ApplyModel.objects.get(id=id)
+    apply_id = get_object_or_404(ApplyModel, id=id, job__user__user=request.user)
     apply_id.status = "ShortListed"
     apply_id.save()
 
@@ -207,7 +207,7 @@ def shortListPage(request,id):
 @login_required
 def rejectPage(request,id):
 
-    apply_id = ApplyModel.objects.get(id=id)
+    apply_id = get_object_or_404(ApplyModel, id=id, job__user__user=request.user)
     apply_id.status = "Rejected"
     apply_id.save()
 
